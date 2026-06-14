@@ -1,0 +1,34 @@
+{% extends 'dashboard_main.html' %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+ <div class="container-fluid p-0">
+     <h4 class="text-warning p-1" style="background:black;"><marquee>Hurry up Special Discount Available!!!.&nbsp;&nbsp;Buy1 Get 1 Free Some Products &nbsp;&nbsp;Membership buy Click Here</marquee></h4>
+     <div class="row">
+        {% for p_item in product %}
+           <div class="col-sm-3">
+
+               <div class="card">
+                  <img src="{{p_item.photo.url}}" height="200px;" class="card-img-top" alt="...">
+                  <div class="card-body">
+                    <h5 class="card-title text-center">{{p_item.name}}</h5>
+                      <h6 class="text-center text-success">Rs.{{p_item.price}}</h6>
+                      <div class="text-center">
+                          <form action="{% url 'checkout' %}" method="post">
+                              {% csrf_token %}
+                              <input type="hidden" name="pid" value="{{p_item.id}}" required>
+                              <button class="btn btn-primary">CheckOut</button>
+                          </form>
+                      </div>
+                  </div>
+                </div>
+
+
+           </div>
+         {% endfor %}
+     </div>
+ </div>
+
+
+{% endblock %}

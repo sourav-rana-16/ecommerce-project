@@ -1,0 +1,15 @@
+{% load static %}
+{% block content %}
+
+<h1>Search Result for "{{ query }}"</h1>
+
+{% for product in products %}
+<div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }}</p>
+</div>
+{% empty %}
+<h2>No product found</h2>
+{% endfor %}
+
+{% endblock %}

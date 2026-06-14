@@ -1,0 +1,50 @@
+{% extends 'dashboard_main.html' %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+  <h4 class="text-warning p-1" style="background:black;"><marquee>Hurry up Special Discount Available!!!.&nbsp;&nbsp;Buy1 Get 1 Free Some Products &nbsp;&nbsp;Membership buy Click Here</marquee></h4>
+
+ <div class="container p-5">
+       <h5 class="text-center mb-3">Product Detail</h5>
+     <hr>
+        <div class="row p-5">
+
+           <div class="col-sm-5">
+               <img src="{{product.photo.url}}" class="img-fluid" style="border-radius: 60px">
+           </div>
+
+           <div class="col-sm-6 offset-sm-1">
+
+               <div class="card">
+                      <div class="card-body">
+                        <h6>{{product.name}}</h6>
+                          <hr>
+                          <h6 class="mt-1"><sup>₹</sup>{{product.price}}</h6>
+                          <h6 class="mt-1"><span class="text-danger">-{{product.offer}}%</span> <sup>₹</sup>{{final_price}}</h6>
+                          <span style="text-color:grey;opacity: 0.6;">M.R.P.: ₹<strike>{{product.price}}</strike></span>
+                         <h6>Inclusive of all taxes</h6>
+                          <p>
+                              {{product.description}}
+                          </p>
+                          <div style="display: flex;">
+                              <form action="{% url 'buy' %}" method="post">
+                                 {% csrf_token %}
+                                  <input type="hidden" name="pid" value="{{product.id}}">
+                                  <input type="number" style="width:50px;" name="qnty" required value="1">
+                                  &nbsp;&nbsp;
+                                  <button class="btn btn-primary">Buy Now</button>
+                              </form>
+                                &nbsp;&nbsp;
+                              <a style="display: inline-block;" href="{% url 'add_cart' product.id  %}" class="btn btn-warning">Add 2 Cart</a>
+                          </div>
+                      </div>
+               </div>
+
+           </div>
+
+     </div>
+ </div>
+
+
+{% endblock %}

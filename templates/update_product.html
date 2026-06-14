@@ -1,0 +1,56 @@
+{% extends 'admin_dashboard.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-white p-3" style="background: darkblue">Update Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="mb-3"><label>Product Name</label>
+
+            <input type="text" name="name" value="{{ product.name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Price</label>
+
+            <input type="number" name="price" value="{{ product.price }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Quantity</label>
+            <input type="number" name="qnty" value="{{ product.quantity }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Offer</label>
+
+            <input type="number" name="offer" value="{{ product.offer }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+
+            <label>Photo</label>
+
+            <input type="file" name="photo" class="form-control">
+
+            <br>
+
+            {% if product.photo %}
+                <img src="{{ product.photo.url }}" width="100">
+            {% endif %}
+
+        </div>
+
+        <button type="submit" class="btn btn-success">Update Product</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

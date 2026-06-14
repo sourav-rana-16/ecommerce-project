@@ -1,0 +1,170 @@
+{% extends 'admin_main.html' %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid mt-5">
+    <h2 class="text-white p-3" style="background:darkblue;">Manage User</h2>
+
+    <table class="table table-primary" id="usertable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Mobile</th>
+                <th>Photo</th>
+                <th>State</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for i in record %}
+
+            <tr>
+                <td>{{ i.id }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.gender }}</td>
+                <td>{{ i.mobile }}</td>
+
+                <td>
+                    {% if i.photo %}
+                        <img src="{{ i.photo.url }}" width="80" height="80">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+
+                <td>{{ i.state }}</td>
+                <td style="max-width:200px;">{{ i.address }}</td>
+
+                <td>
+
+                    <a href="{% url 'delete_user_admin' i.id %}" class="btn btn-danger">Delete</a>
+
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            data-email="{{ i.email }}"
+                            data-mobile="{{ i.mobile }}"
+                            data-gender="{{ i.gender }}"
+                            data-state="{{ i.state }}"
+                            data-address="{{ i.address }}">Update</button>
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+</div>
+
+<!------------------------Modal------------------------->
+
+<div class="modal fade" id="updateModal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Update User</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form action="{% url 'update_user' %}" method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="id" id="user_id">
+
+                    <label>Name</label>
+                    <input type="text" name="name" id="name" class="form-control">
+
+                    <label>Email</label>
+                    <input type="email" name="email" id="email" class="form-control" readonly>
+
+                    <label>Mobile</label>
+                    <input type="number" name="mobile" id="mobile" class="form-control" readonly>
+
+                    <label>Gender</label><br>
+
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+
+                    <br><br>
+
+                    <label>State</label>
+                    <select name="state" id="state"required>
+                        <option>Haryana</option>
+                        <option>Punjab</option>
+                        <option>Himachal</option>
+                        <option>Delhi</option>
+                        <option>Chandigarh</option>
+                    </select>
+                    <label>Photo</label>
+                    <input type="file" name="photo" class="form-control">
+
+                    <label>Address</label>
+                    <textarea name="address" id="address" class="form-control"></textarea>
+                    <br>
+                    <button type="submit" class="btn btn-success">Update User</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-----------------script------------------------>
+
+<script>
+
+$('#usertable').DataTable();
+
+const updateModal = document.getElementById('updateModal');
+updateModal.addEventListener('show.bs.modal',
+function (event) {
+
+    const button = event.relatedTarget;
+
+    const id = button.getAttribute('data-id');
+    const name = button.getAttribute('data-name');
+    const email = button.getAttribute('data-email');
+    const mobile = button.getAttribute('data-mobile');
+    const gender = button.getAttribute('data-gender');
+    const state = button.getAttribute('data-state');
+    const address = button.getAttribute('data-address');
+
+    document.getElementById('user_id').value = id;
+    document.getElementById('name').value = name;
+    document.getElementById('email').value = email;
+    document.getElementById('mobile').value = mobile;
+    document.getElementById('state').value = state;
+    document.getElementById('address').value = address;
+
+    const radios = document.getElementsByName('gender');
+
+    radios.forEach(r => {
+        r.checked = (r.value === gender);
+    });
+
+});
+
+</script>
+
+{% endblock %}

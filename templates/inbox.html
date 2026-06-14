@@ -1,0 +1,38 @@
+{% extends 'dashboard_main.html' %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>📥 Inbox</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="border-bottom p-3">
+                <h5>Order Placed Successfully</h5>
+                <p>Your order #1023 has been placed.</p>
+                <small class="text-muted">2 minutes ago</small>
+            </div>
+
+            <div class="border-bottom p-3">
+                <h5>Product Shipped</h5>
+                <p>Your Nike Shoes are on the way.</p>
+                <small class="text-muted">1 hour ago</small>
+            </div>
+
+            <div class="p-3">
+                <h5>Special Offer</h5>
+                <p>Get 20% off on Watches today.</p>
+                <small class="text-muted">Today</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'main.html' %}
+{% load static %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <img src="{% static 'images/aboutbanner.jpg' %}"
+         class="w-100"
+         style="height:450px; object-fit:cover;"
+         alt="About Banner">
+
+</div>
+<div class="container mt-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <img src="{% static 'images/about.1.jpg' %}"
+                 class="img-fluid rounded shadow"
+                 alt="About Us">
+        </div>
+
+        <div class="col-md-6 mt-4 mt-md-0">
+            <h2 class="mb-4">About Trend Cart</h2>
+            <p style="font-size:18px; line-height:30px;">
+
+                Welcome to TrendCart, your one-stop destination for
+                fashion, shopping, and modern lifestyle products.
+
+                We provide the best shopping experience with trending
+                collections, affordable prices, and fast delivery.
+
+            </p>
+
+            <p style="font-size:18px; line-height:30px;">
+                Our mission is to make online shopping simple,
+                stylish, and enjoyable for everyone.
+            </p>
+
+            <p style="font-size:18px; line-height:30px;">
+                We offer quality products, secure payment methods,
+                and customer support to give users the best online
+                shopping experience.
+            </p>
+
+            <a href="#"class="btn mt-3" style="background:darkblue; color:white;">Learn More</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="container mb-4">
+    <div class="row text-center">
+        <div class="col-md-4 mt-4">
+
+            <div class="card shadow p-4">
+
+                <h4>Fast Delivery</h4>
+                <p>
+                    Quick and safe of delivery for all your orders.
+                </p>
+            </div>
+
+        </div>
+        <div class="col-md-4 mt-4">
+
+            <div class="card shadow p-4">
+                <h4>Best Quality</h4>
+                <p>
+                    Premium quality products at affordable prices.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="card shadow p-4">
+                <h4>24/7 Support</h4>
+                <p>
+                    Friendly customer support anytime you need.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

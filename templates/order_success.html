@@ -1,0 +1,11 @@
+{% extends 'dashboard_main.html' %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+    <h2 class="text-success">🎉Order Placed Successfully!</h2>
+    <h4>{{ product.name }}</h4>
+    <p>Price: ₹{{ product.price }}</p>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+
+{% endblock %}
